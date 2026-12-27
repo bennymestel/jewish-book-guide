@@ -66,16 +66,6 @@
     color: var(--accent-deep);
   }
 
-  .score {
-    flex-shrink: 0;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--accent-deep);
-    background: var(--accent-glow);
-    border-radius: 999px;
-    padding: 2px 8px;
-  }
-
   .author {
     font-size: 13px;
     color: var(--text-muted);
@@ -159,14 +149,12 @@
     recs.forEach(function (book) {
       const card = document.createElement("div");
       card.className = "card";
-      const scorePct = typeof book.score === "number" ? Math.round(book.score * 100) + "%" : "";
       const themes = Array.isArray(book.themes) ? book.themes : [];
       const matchLabels = { both: "keyword + meaning", semantic: "meaning match", keyword: "keyword match" };
       const matchLabel = matchLabels[book.match] || "";
       card.innerHTML =
         '<div class="card-head">' +
           "<h3>" + escapeHtml(book.title) + "</h3>" +
-          (scorePct ? '<span class="score">' + scorePct + "</span>" : "") +
         "</div>" +
         '<div class="author">' + escapeHtml(book.author) + "</div>" +
         '<div class="chips">' +
